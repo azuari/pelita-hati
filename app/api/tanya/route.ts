@@ -14,8 +14,12 @@ import { NextResponse } from "next/server";
 import { cari, type Hasil } from "@/lib/carian";
 import { RUJUKAN, type Rujukan } from "@/data/rujukan";
 
+// NOTA: guna alias "-latest" (bukan versi terkunci spt "gemini-2.0-flash")
+// - versi terkunci boleh DEPRECATED oleh Google (dah berlaku sekali, lihat
+// git history). Alias ni auto-update ke model flash-lite terkini di pihak
+// Google, elak isu sama berulang.
 const GEMINI_URL =
-  "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
+  "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent";
 
 const SYSTEM_INSTRUCTION =
   "Anda membantu memadankan soalan pengguna dengan senarai rujukan fatwa rasmi yang diberi sahaja. " +
