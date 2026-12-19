@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+
+# secrets - JANGAN sekali-kali commit API key
+.env*
+
+# fail sementara/cache - bukan sebahagian source code
+.dev-server.log
+*.tsbuildinfo
