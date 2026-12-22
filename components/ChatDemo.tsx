@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cari, type Hasil } from "@/lib/carian";
+import { LAPORAN_AKTIF, pautanLaporan } from "@/lib/laporan";
 import { IconLink, IconRefresh, IconSend, Logo } from "./Icons";
 
 type Msg =
@@ -170,7 +171,7 @@ export default function ChatDemo() {
       </div>
 
       <div className="chat-body" ref={badan} aria-live="polite">
-        {msgs.map((m) =>
+        {msgs.map((m, i) =>
           m.dari === "user" ? (
             <div key={m.id} className="msg user">
               <div className="bubble">{m.teks}</div>
@@ -180,6 +181,21 @@ export default function ChatDemo() {
               <div className="avatar" style={{ width: 32, height: 32 }}><Logo size={22} /></div>
               <div className="bubble">
                 <JawapanBot hasil={m.hasil} />
+                {LAPORAN_AKTIF && m.hasil !== "mula" && (() => {
+                  const sebelum = msgs[i - 1];
+                  if (!sebelum || sebelum.dari !== "user") return null;
+                  return (
+                    <a
+                      className="lapor"
+                      style={{ display: "inline-block", marginTop: 10, fontSize: 12, opacity: 0.75 }}
+                      href={pautanLaporan(sebelum.teks, m.hasil.rujukan.map((r) => r.tajuk))}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Laporkan jawapan
+                    </a>
+                  );
+                })()}
               </div>
             </div>
           )
